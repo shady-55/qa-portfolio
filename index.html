@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shady Mohamed — Software QA Engineer</title>
+<meta name="description" content="Software QA Engineer with 2+ years across manual, API and automation testing. Playwright (TypeScript), Cypress (JavaScript), Postman, JMeter. ISTQB CTFL v4.0 certified.">
+<meta name="theme-color" content="#08090b">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Shady Mohamed — Software QA Engineer">
+<meta property="og:description" content="Manual, API and automation testing. Playwright (TypeScript), Cypress (JavaScript), Postman, JMeter. ISTQB CTFL v4.0 certified.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090b'/%3E%3Cpath d='M18 33l10 10 18-22' fill='none' stroke='%234ade80' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#08090b;
+    --bg-2:#0d0f13;
+    --card:#10131a;
+    --line:rgba(255,255,255,.09);
+    --line-soft:rgba(255,255,255,.06);
+    --text:#eceef1;
+    --muted:#98a1ac;
+    --accent:#4ade80;
+    --radius:16px;
+    --max:1040px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:16px;top:16px;z-index:99;background:var(--accent);color:#04150a;padding:10px 16px;border-radius:8px;font-weight:600}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:blur(12px);
+    background:rgba(8,9,11,.72);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(74,222,128,.14)}
+  .nav-links{display:none;gap:26px;font-size:14.5px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{
+    font-size:14px;font-weight:600;color:var(--accent);
+    border:1px solid rgba(74,222,128,.35);
+    padding:8px 14px;border-radius:999px;white-space:nowrap;
+  }
+  .nav-cta:hover{background:rgba(74,222,128,.1)}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:64px 0 56px}
+  .hero::before{
+    content:"";position:absolute;inset:-30% 0 auto 0;height:620px;
+    background:radial-gradient(60% 60% at 30% 0%,rgba(74,222,128,.13),transparent 70%),
+               radial-gradient(50% 50% at 90% 10%,rgba(74,222,128,.07),transparent 70%);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);
+    border:1px solid rgba(74,222,128,.28);background:rgba(74,222,128,.07);
+    padding:6px 12px;border-radius:999px;margin:0 0 22px;font-weight:600;
+  }
+  h1{
+    font-size:clamp(2.35rem,9vw,4.6rem);
+    line-height:1.02;letter-spacing:-.035em;margin:0 0 10px;font-weight:800;
+  }
+  .role{
+    font-size:clamp(1.15rem,4.4vw,1.7rem);
+    letter-spacing:-.02em;font-weight:600;margin:0 0 20px;color:var(--accent);
+  }
+  .lead{
+    font-size:clamp(1rem,2.6vw,1.18rem);
+    color:var(--muted);max-width:60ch;margin:0 0 30px;
+  }
+  .lead strong{color:var(--text);font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:15px;font-weight:600;padding:12px 20px;border-radius:999px;
+    border:1px solid var(--line);transition:transform .15s ease,border-color .15s ease,background .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--accent);color:#04150a;border-color:var(--accent)}
+  .btn-primary:hover{background:#3ed075}
+  .btn-ghost{color:var(--text)}
+  .btn-ghost:hover{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.06)}
+  .facts{
+    display:grid;grid-template-columns:1fr;gap:14px;
+    border-top:1px solid var(--line-soft);padding-top:26px;
+  }
+  .fact{font-size:14.5px;color:var(--muted)}
+  .fact b{display:block;color:var(--text);font-size:15px;font-weight:650;letter-spacing:-.01em}
+
+  /* sections */
+  section{padding:52px 0;border-top:1px solid var(--line-soft)}
+  .sec-head{margin:0 0 26px}
+  .kicker{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+    margin:0 0 10px;
+  }
+  h2{font-size:clamp(1.5rem,4.6vw,2.1rem);letter-spacing:-.025em;margin:0;font-weight:750}
+  p{margin:0 0 16px}
+  .muted{color:var(--muted)}
+  .about p{max-width:66ch}
+  .about p:last-child{margin-bottom:0}
+
+  /* skills */
+  .grid{display:grid;grid-template-columns:1fr;gap:14px}
+  .card{
+    background:linear-gradient(180deg,var(--card),var(--bg-2));
+    border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  }
+  .card h3{margin:0 0 14px;font-size:15px;letter-spacing:.02em;font-weight:650}
+  .card h3 span{color:var(--muted);font-weight:500}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+  .tags li{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:12.5px;color:#cdd4dc;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);
+    padding:6px 10px;border-radius:8px;
+  }
+
+  /* experience */
+  .job{position:relative;padding-left:22px;margin-bottom:34px}
+  .job:last-child{margin-bottom:0}
+  .job::before{content:"";position:absolute;left:0;top:8px;bottom:4px;width:2px;background:var(--line);border-radius:2px}
+  .job.now::before{background:linear-gradient(180deg,var(--accent),rgba(74,222,128,.15))}
+  .job h3{margin:0 0 4px;font-size:18px;letter-spacing:-.015em;font-weight:700}
+  .job .co{color:var(--accent);font-weight:600}
+  .job .meta{font-size:13.5px;color:var(--muted);margin:0 0 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .job ul{margin:0;padding-left:18px}
+  .job li{margin:0 0 8px;color:#c8cfd7;font-size:15.5px}
+  .job li::marker{color:rgba(74,222,128,.6)}
+
+  /* project */
+  .proj{
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    background:
+      radial-gradient(70% 120% at 100% 0%,rgba(74,222,128,.10),transparent 60%),
+      linear-gradient(180deg,var(--card),var(--bg-2));
+  }
+  .proj-body{padding:26px 22px}
+  .proj h3{margin:0 0 4px;font-size:20px;letter-spacing:-.02em}
+  .proj .meta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--muted);margin:0 0 14px}
+  .proj ul{margin:0;padding-left:18px}
+  .proj li{margin:0 0 9px;color:#c8cfd7;font-size:15.5px}
+  .proj li::marker{color:rgba(74,222,128,.6)}
+
+  /* contact */
+  .contact{padding-bottom:64px}
+  .contact-box{
+    border:1px solid var(--line);border-radius:20px;padding:34px 24px;
+    background:
+      radial-gradient(60% 100% at 0% 0%,rgba(74,222,128,.12),transparent 65%),
+      linear-gradient(180deg,var(--card),var(--bg-2));
+  }
+  .contact-box h2{margin-bottom:10px}
+  .contact-box p{color:var(--muted);max-width:52ch}
+  .contact-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+  footer{border-top:1px solid var(--line-soft);padding:26px 0 40px;font-size:13.5px;color:var(--muted)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  @media (min-width:720px){
+    body{font-size:17.5px}
+    .nav-links{display:flex}
+    .hero{padding:88px 0 72px}
+    .facts{grid-template-columns:repeat(3,1fr);gap:24px}
+    .grid{grid-template-columns:1fr 1fr}
+    section{padding:68px 0}
+    .proj-body{padding:34px}
+    .contact-box{padding:46px 40px}
+  }
+  @media (min-width:1000px){
+    .hero{padding:104px 0 84px}
+    .job{padding-left:26px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Shady Mohamed</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#project">Project</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="mailto:shadyamieen@gmail.com">Email me</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" style="border-top:0">
+    <div class="wrap">
+      <p class="pill">ISTQB&reg; CTFL v4.0 certified</p>
+      <h1>Shady Mohamed</h1>
+      <p class="role">Software QA Engineer</p>
+      <p class="lead">
+        I test web products end to end — <strong>manual, API and automation</strong> — and turn the flows that keep
+        breaking into Playwright and Cypress tests that catch regressions before release.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:shadyamieen@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/shady-mohamed-a7b024357/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>2+ years in QA</b>Full-time product QA and part-time QA mentoring</div>
+        <div class="fact"><b>Automation</b>Playwright (TypeScript) and Cypress (JavaScript)</div>
+        <div class="fact"><b>Based in Cairo, Egypt</b>Working with teams on site and remotely</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="sec-head">
+        <p class="kicker">01 — About</p>
+        <h2>How I work</h2>
+      </div>
+      <p>
+        I'm a QA engineer working on a SaaS product by day and coaching a QA team on the side. My week is part
+        exploratory, part automated: read the feature, ask the questions nobody asked, write the test cases, then
+        turn the stable paths into automated checks so no one has to click through the same flow twice.
+      </p>
+      <p>
+        I own quality for features and production releases on the Salamat product, and I've built and maintained
+        Cypress frameworks on the Page Object Model so the suites stay readable as they grow. API testing with
+        Postman, SQL to check what the UI won't tell you, JMeter for performance basics, and Jira to keep bugs moving
+        to a real fix. I care most about the boring part: a release that goes out without anyone finding a
+        regression in production.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">02 — Skills</p>
+        <h2>Tools and practice</h2>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Test automation</h3>
+          <ul class="tags">
+            <li>Playwright</li><li>TypeScript</li><li>Cypress</li><li>JavaScript</li><li>Page Object Model</li><li>Reusable commands</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>API &amp; data</h3>
+          <ul class="tags">
+            <li>Postman</li><li>REST API testing</li><li>SQL</li><li>JMeter</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Manual QA</h3>
+          <ul class="tags">
+            <li>Functional testing</li><li>Regression</li><li>Smoke</li><li>Test case design</li><li>Bug reporting</li><li>Release verification</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Tooling &amp; certification</h3>
+          <ul class="tags">
+            <li>Jira</li><li>Git / GitHub</li><li>ISTQB&reg; CTFL v4.0</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">03 — Experience</p>
+        <h2>Where I've worked</h2>
+      </div>
+
+      <article class="job now">
+        <h3>Software Testing Engineer <span class="co">· Azzrk</span></h3>
+        <p class="meta">Full-time · 2026 – Present</p>
+        <ul>
+          <li>Own QA for the Salamat product: feature testing, production releases, investigation and retesting, plus regression before each release.</li>
+          <li>Automate core flows with Playwright (TypeScript) on a TypeScript codebase.</li>
+          <li>Run manual and API testing alongside automation, and support other projects' QA without taking ownership of them.</li>
+        </ul>
+      </article>
+
+      <article class="job now">
+        <h3>Software Test Engineer &amp; Team Mentor <span class="co">· Nasr Soft</span></h3>
+        <p class="meta">Part-time · Jun 2026 – Present · Remote</p>
+        <ul>
+          <li>Lead a team of QA trainees: assign tasks, review test cases and automation code, and coach them on QA practice.</li>
+          <li>Help screen and onboard the strongest candidates from the trainee group.</li>
+          <li>Build and maintain a Cypress (JavaScript) framework using the Page Object Model and reusable commands.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <h3>Software Test Engineer <span class="co">· Nasr Soft</span></h3>
+        <p class="meta">Full-time · Jul 2025 – Jul 2026</p>
+        <ul>
+          <li>Built and maintained a Cypress automation framework covering web test scenarios, applying the Page Object Model and reusable commands to cut duplication and maintenance.</li>
+          <li>Performed manual and API testing (Postman) to complement automated coverage.</li>
+          <li>Mentored QA trainees: assigned tasks, reviewed test cases and automation code, and guided them through QA practice.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="project">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">04 — Project</p>
+        <h2>Something I own end to end</h2>
+      </div>
+      <article class="proj">
+        <div class="proj-body">
+          <h3>Shahna — game top-up and gift-card store</h3>
+          <p class="meta">QA owner · Personal project · 2026</p>
+          <ul>
+            <li>Two apps, one product: a customer storefront and an admin panel running on a shared API and database.</li>
+            <li>Wrote and ran the functional and regression test plan across both apps: Arabic and English, EGP and USD, light and dark theme, mobile and desktop.</li>
+            <li>Verified the full order cycle end to end — manual payment confirmation in the admin, then code delivery to the customer's account.</li>
+            <li>Covered account activation by email, wallet top-ups, order tracking and support tickets.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <p class="kicker">05 — Contact</p>
+        <h2>Let's talk testing</h2>
+        <p>Email is the fastest way to reach me. I answer every message about QA, automation or a product that needs a second pair of eyes.</p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:shadyamieen@gmail.com">shadyamieen@gmail.com</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/shady-mohamed-a7b024357/" target="_blank" rel="noopener">LinkedIn profile</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Shady Mohamed</span>
+    <span>Software QA Engineer · Cairo, Egypt</span>
+  </div>
+</footer>
+</body>
+</html>
